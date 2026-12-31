@@ -1,12 +1,13 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="en" dir="ltr">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>رسالة لك — Gift an Emotion</title>
+  <title>A private letter for you</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%239e2230'/%3E%3Cpath d='M32 46s-14-8.4-14-18.2a8 8 0 0 1 14-5.2 8 8 0 0 1 14 5.2C46 37.6 32 46 32 46z' fill='%23fff2f0'/%3E%3C/svg%3E" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Aref+Ruqaa:wght@400;700&family=Cairo:wght@400;600;700&family=Great+Vibes&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -32,9 +33,9 @@
       --galaxy-tint-1: #ffd4dc;
       --galaxy-tint-2: #ff9ebb;
       --galaxy-tint-3: #f5d292;
-      --font-sans: "Cairo", "Segoe UI", "Tahoma", sans-serif;
-      --font-serif: "Amiri", "Georgia", "Times New Roman", serif;
-      --font-script: "Aref Ruqaa", "Great Vibes", "Amiri", Georgia, serif;
+      --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --font-serif: "Cormorant Garamond", "Georgia", "Times New Roman", serif;
+      --font-script: "Great Vibes", "Cormorant Garamond", Georgia, serif;
     }
 
     body[data-theme="gold"] {
@@ -377,7 +378,7 @@
     }
     .env-address .recipient-name {
       font-family: var(--font-script);
-      font-size: clamp(28px, 6vw, 40px);
+      font-size: clamp(32px, 6.8vw, 46px);
       line-height: 1.15;
       color: var(--ink);
       text-shadow: 0 1px 0 rgba(255,255,255,0.2);
@@ -654,7 +655,7 @@
     }
     .galaxy-overlay-name h2 {
       font-family: var(--font-script);
-      font-size: clamp(32px, 7vw, 54px);
+      font-size: clamp(38px, 8vw, 64px);
       font-weight: 400;
       color: #fff2f5;
       text-shadow: 0 0 28px rgba(255, 145, 180, 0.65);
@@ -934,6 +935,14 @@
       transition: opacity 0.25s ease, transform 0.25s ease;
     }
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+    body.recipient-only #navGroupLeft,
+    body.recipient-only #stage-create { display: none !important; }
+    body.recipient-only .topbar { justify-content: flex-end; }
+    .exit-preview-pill {
+      position: fixed; bottom: 14px; inset-inline-start: 14px; z-index: 95;
+      display: none;
+    }
+    body.preview-as-recipient .exit-preview-pill { display: inline-flex; }
   </style>
 </head>
 <body data-theme="crimson">
@@ -943,25 +952,25 @@
 
   <!-- Floating Topbar -->
   <header class="topbar">
-    <div class="topbar-group">
-      <button class="pill-btn active" id="navViewBtn" type="button">✉️ <span id="tNavView">الرسالة</span></button>
-      <button class="pill-btn" id="navCreateBtn" type="button">✨ <span id="tNavCreate">صمّم رسالتك</span></button>
+    <div class="topbar-group" id="navGroupLeft">
+      <button class="pill-btn active" id="navViewBtn" type="button">✉️ <span id="tNavView">Letter</span></button>
+      <button class="pill-btn" id="navCreateBtn" type="button">✨ <span id="tNavCreate">Create Yours</span></button>
     </div>
     <div class="topbar-group">
       <button class="pill-btn" id="soundToggleBtn" type="button" title="Sound">🔊</button>
-      <button class="pill-btn" id="langToggleBtn" type="button">EN</button>
+      <button class="pill-btn" id="langToggleBtn" type="button" style="display:none" aria-hidden="true">EN</button>
     </div>
   </header>
 
   <!-- STAGE 1: ENVELOPE -->
   <section class="stage visible" id="stage-envelope">
-    <div class="env-caption-top" id="envTopLabel">رسالة خاصة لك</div>
+    <div class="env-caption-top" id="envTopLabel">A private letter for you</div>
 
     <div class="envelope-scene" id="envelopeScene" role="button" tabindex="0" aria-label="Open sealed envelope">
       <div class="env-shadow"></div>
       <div class="envelope">
         <div class="env-back"></div>
-        <div class="env-letter-peek"><span id="peekText">إلى أغلى إنسان في حياتي...</span></div>
+        <div class="env-letter-peek"><span id="peekText">For you... some words deserve to be kept</span></div>
         <div class="env-front-folds">
           <div class="fold-left"></div>
           <div class="fold-right"></div>
@@ -974,8 +983,8 @@
           <div class="env-flap-inner"></div>
         </div>
         <div class="env-address">
-          <span class="for-label" id="envForLabel">إلى</span>
-          <div class="recipient-name" id="envRecipient">نور</div>
+          <span class="for-label" id="envForLabel">For</span>
+          <div class="recipient-name" id="envRecipient">Nour</div>
         </div>
         <div class="wax-seal-wrap">
           <div class="wax-seal" id="waxSeal">
@@ -991,34 +1000,34 @@
               <circle cx="50" cy="50" r="33" fill="none" stroke="rgba(255,235,225,0.3)" stroke-width="2" />
               <circle cx="50" cy="50" r="29" fill="rgba(0,0,0,0.14)" />
             </svg>
-            <span class="wax-initial" id="waxInitial">ن</span>
+            <span class="wax-initial" id="waxInitial">N</span>
           </div>
         </div>
       </div>
     </div>
 
-    <div class="env-hint" id="envHint">اضغط على الختم الشمعي لكسره وفتح الرسالة</div>
+    <div class="env-hint" id="envHint">Tap the wax seal to break it open</div>
   </section>
 
   <!-- STAGE 2: LETTER -->
   <section class="stage" id="stage-letter">
     <article class="letter-card">
       <div class="letter-meta">
-        <span id="letterOccasionTag">❤️ رسالة حب</span>
-        <span id="letterDateTag">٣١ ديسمبر ٢٠٢٦</span>
+        <span id="letterOccasionTag">❤️ Love Letter</span>
+        <span id="letterDateTag">December 31, 2026</span>
       </div>
-      <div class="letter-salutation" id="letterSalutation">يا نور،</div>
+      <div class="letter-salutation" id="letterSalutation">Dear Nour,</div>
       <div class="letter-body" id="letterBody"></div>
       <div class="letter-signature" id="letterSignature">
         <div>
-          <span class="sig-label" id="sigLabel">بكل حب،</span>
-          <div class="sig-name" id="sigName">أحمد</div>
+          <span class="sig-label" id="sigLabel">With all my love,</span>
+          <div class="sig-name" id="sigName">Ahmed</div>
         </div>
         <div style="font-size: 22px; opacity: 0.78;" id="sigOrnament">✦</div>
       </div>
       <div class="letter-actions">
-        <button class="cta-secondary" id="revealAllBtn" type="button">إظهار النص بالكامل</button>
-        <button class="cta-primary" id="openFinaleBtn" type="button">✨ <span id="tOpenFinale">افتح المفاجأة</span></button>
+        <button class="cta-secondary" id="revealAllBtn" type="button">Reveal all lines</button>
+        <button class="cta-primary" id="openFinaleBtn" type="button">✨ <span id="tOpenFinale">Open the Finale</span></button>
       </div>
     </article>
   </section>
@@ -1027,15 +1036,15 @@
   <section class="stage" id="stage-galaxy">
     <canvas id="galaxyCanvas"></canvas>
     <div class="galaxy-overlay-name" id="galaxyNameOverlay">
-      <h2 id="galaxyNameText">نور</h2>
-      <p id="galaxySubText">أنتِ المجرة كلها في عيني</p>
+      <h2 id="galaxyNameText">Nour</h2>
+      <p id="galaxySubText">You are the whole galaxy to me</p>
     </div>
     <div class="galaxy-hud">
-      <div class="galaxy-hint" id="galaxyHint">اسحب لتحريك المجرة • اضغط للتجميع</div>
+      <div class="galaxy-hint" id="galaxyHint">Drag to spin the galaxy • Tap to form</div>
       <div class="galaxy-btns">
-        <button class="glass-btn highlight" id="morphToggleBtn" type="button">✨ <span id="tMorphBtn">جمّع الكلمات</span></button>
-        <button class="glass-btn" id="replyOpenBtn" type="button">🤍 <span id="tReplyBtn">اكتب رد</span></button>
-        <button class="glass-btn" id="replayBtn" type="button">↺ <span id="tReplayBtn">من البداية</span></button>
+        <button class="glass-btn highlight" id="morphToggleBtn" type="button">✨ <span id="tMorphBtn">Form the words</span></button>
+        <button class="glass-btn" id="replyOpenBtn" type="button">🤍 <span id="tReplyBtn">Reply</span></button>
+        <button class="glass-btn" id="replayBtn" type="button">↺ <span id="tReplayBtn">Replay</span></button>
       </div>
     </div>
   </section>
@@ -1044,68 +1053,71 @@
   <section class="stage" id="stage-create">
     <div class="creator-shell">
       <div class="creator-head">
-        <h1 id="tCreatorTitle">صمّم رسالتك الخاصة</h1>
-        <p id="tCreatorDesc">اكتب الاسم والكلمات واختار المناسبة (أو ارفع صورة تتكون من كلمات الحب في النهاية!). كل البيانات بتتخزن داخل الرابط نفسه أو في ملف واحد تقدر تبعته لأي حد.</p>
+        <h1 id="tCreatorTitle">Create Your Own Letter</h1>
+        <p id="tCreatorDesc">Write their name, your words, and optionally add a photo that emerges from glowing words in the galaxy. Everything stays inside the link or standalone file.</p>
       </div>
 
       <div class="field full">
-        <label id="tOccLabel">المناسبة</label>
+        <label id="tOccLabel">Occasion</label>
         <div class="seg-row" id="occasionGroup">
-          <button type="button" class="seg-opt selected" data-occ="love">❤️ حب</button>
-          <button type="button" class="seg-opt" data-occ="birthday">🎂 عيد ميلاد</button>
-          <button type="button" class="seg-opt" data-occ="custom">✨ مناسبة خاصة</button>
+          <button type="button" class="seg-opt selected" data-occ="love">❤️ Love</button>
+          <button type="button" class="seg-opt" data-occ="birthday">🎂 Birthday</button>
+          <button type="button" class="seg-opt" data-occ="custom">✨ Special</button>
         </div>
       </div>
 
       <div class="field full">
-        <label id="tThemeLabel">الستايل والألوان</label>
+        <label id="tThemeLabel">Theme & Wax Color</label>
         <div class="seg-row" id="themeGroup">
-          <button type="button" class="seg-opt selected" data-theme="crimson"><span class="swatch" style="background:#9e2230"></span> أحمر كلاسيك</button>
-          <button type="button" class="seg-opt" data-theme="gold"><span class="swatch" style="background:#c9a15d"></span> ليلي ذهبي</button>
-          <button type="button" class="seg-opt" data-theme="blush"><span class="swatch" style="background:#b85d75"></span> روز هادئ</button>
+          <button type="button" class="seg-opt selected" data-theme="crimson"><span class="swatch" style="background:#9e2230"></span> Classic Crimson</button>
+          <button type="button" class="seg-opt" data-theme="gold"><span class="swatch" style="background:#c9a15d"></span> Midnight Gold</button>
+          <button type="button" class="seg-opt" data-theme="blush"><span class="swatch" style="background:#b85d75"></span> Soft Blush</button>
         </div>
       </div>
 
       <div class="form-grid">
         <div class="field">
-          <label for="inRecipient" id="tRecLabel">اسم الشخص (على الظرف)</label>
-          <input id="inRecipient" type="text" placeholder="مثال: نور" />
+          <label for="inRecipient" id="tRecLabel">Recipient Name (on envelope)</label>
+          <input id="inRecipient" type="text" placeholder="e.g., Sarah" />
         </div>
         <div class="field">
-          <label for="inSender" id="tSendLabel">اسمك (التوقيع)</label>
-          <input id="inSender" type="text" placeholder="مثال: أحمد" />
+          <label for="inSender" id="tSendLabel">Your Name (signature)</label>
+          <input id="inSender" type="text" placeholder="e.g., Adam" />
         </div>
         <div class="field full">
-          <label for="inMessage" id="tMsgLabel">نص الرسالة (افصل بين الفقرات بسطر فاضي)</label>
-          <textarea id="inMessage" placeholder="اكتب كلامك من القلب..."></textarea>
+          <label for="inMessage" id="tMsgLabel">Letter Message (blank line between paragraphs)</label>
+          <textarea id="inMessage" placeholder="Write from the heart..."></textarea>
         </div>
         <div class="field">
-          <label for="inFinaleCap" id="tFinCapLabel">الجملة تحت الاسم في المجرة</label>
-          <input id="inFinaleCap" type="text" placeholder="مثال: أنتِ المجرة كلها في عيني" />
+          <label for="inFinaleCap" id="tFinCapLabel">Caption under name in galaxy</label>
+          <input id="inFinaleCap" type="text" placeholder="e.g., You are my whole galaxy" />
         </div>
         <div class="field">
-          <label for="inWhatsapp" id="tWaLabel">رقم واتساب لاستقبال الرد (اختياري)</label>
+          <label for="inWhatsapp" id="tWaLabel">WhatsApp number for replies (optional)</label>
           <input id="inWhatsapp" type="tel" dir="ltr" placeholder="2010xxxxxxxx" />
         </div>
       </div>
 
       <div class="photo-box">
         <div class="photo-meta">
-          <strong id="tPhotoTitle">📸 صورة تتحول لكلمات داخل المجرة (اختياري)</strong>
-          <span id="tPhotoDesc">الصورة لا تُرفع لأي سيرفر — بتتحول محلياً لنقط نور وظل فقط!</span>
+          <strong id="tPhotoTitle">📸 Portrait made of glowing words (optional)</strong>
+          <span id="tPhotoDesc">Processed locally in your browser & embedded straight into the galaxy — never uploaded to any server.</span>
         </div>
         <div class="photo-preview-wrap">
           <canvas id="photoStatusCanvas" width="48" height="48"></canvas>
           <input id="photoInput" type="file" accept="image/*" style="display:none" />
-          <button type="button" class="pill-btn" id="pickPhotoBtn">اختر صورة</button>
-          <button type="button" class="pill-btn" id="clearPhotoBtn" style="display:none">حذف</button>
+          <button type="button" class="pill-btn" id="pickPhotoBtn">Choose photo</button>
+          <button type="button" class="pill-btn" id="clearPhotoBtn" style="display:none">Remove</button>
         </div>
       </div>
 
       <div class="creator-actions">
-        <button type="button" class="cta-primary" id="previewCustomBtn">▶ <span id="tPreviewBtn">جرّب رسالتك الآن</span></button>
-        <button type="button" class="pill-btn" id="copyLinkBtn">🔗 <span id="tCopyLink">انسخ رابط المشاركة</span></button>
-        <button type="button" class="pill-btn" id="downloadHtmlBtn">⬇ <span id="tDownloadBtn">حمّل ملف HTML جاهز</span></button>
+        <button type="button" class="cta-primary" id="previewCustomBtn">▶ <span id="tPreviewBtn">Preview as Recipient</span></button>
+        <button type="button" class="pill-btn" id="copyLinkBtn">🔗 <span id="tCopyLink">Copy Share Link</span></button>
+        <button type="button" class="pill-btn" id="downloadHtmlBtn">⬇ <span id="tDownloadBtn">Download HTML Gift</span></button>
+      </div>
+      <div style="font-size:12px;color:var(--ink-soft);line-height:1.6;">
+        🔒 <span id="tPrivateNote">Every link or downloaded HTML file opens in <strong>recipient-only mode</strong> — no "Create Yours" button, made exclusively for them.</span>
       </div>
 
       <div class="status-note" id="shareStatusBox"></div>
@@ -1115,22 +1127,23 @@
   <!-- REPLY MODAL -->
   <div class="modal-backdrop" id="replyModal">
     <div class="modal-box">
-      <h3 id="tReplyModalTitle">اكتب ردك 🤍</h3>
-      <p id="tReplyModalDesc">الرسالة هتتجهز للنسخ أو الإرسال على واتساب مباشرة.</p>
+      <h3 id="tReplyModalTitle">Send a Reply 🤍</h3>
+      <p id="tReplyModalDesc">Copy your reply or send it straight via WhatsApp.</p>
       <div class="quick-replies" id="quickReplies">
-        <button type="button" class="chip-btn">شكراً يا حبيبي 🤍</button>
-        <button type="button" class="chip-btn">أحلى مفاجأة في الدنيا ✨</button>
-        <button type="button" class="chip-btn">بحبك أكتر ❤️</button>
+        <button type="button" class="chip-btn">Thank you so much 🤍</button>
+        <button type="button" class="chip-btn">Best surprise ever ✨</button>
+        <button type="button" class="chip-btn">Love you more ❤️</button>
       </div>
-      <textarea id="replyText" placeholder="اكتب ردك هنا..."></textarea>
+      <textarea id="replyText" placeholder="Write your reply here..."></textarea>
       <div class="modal-actions">
-        <button type="button" class="cta-secondary" id="closeReplyBtn">إلغاء</button>
-        <button type="button" class="pill-btn" id="copyReplyBtn">نسخ الرد</button>
-        <button type="button" class="cta-primary" id="sendWaReplyBtn" style="padding:10px 18px;font-size:13px;">إرسال واتساب</button>
+        <button type="button" class="cta-secondary" id="closeReplyBtn">Cancel</button>
+        <button type="button" class="pill-btn" id="copyReplyBtn">Copy Reply</button>
+        <button type="button" class="cta-primary" id="sendWaReplyBtn" style="padding:10px 18px;font-size:13px;">Send on WhatsApp</button>
       </div>
     </div>
   </div>
 
+  <button type="button" class="pill-btn exit-preview-pill" id="exitPreviewRecipientBtn">← Back to Studio</button>
   <div class="toast" id="toast"></div>
 
   <script>
@@ -1234,30 +1247,79 @@
     };
 
     // ======= STATE =======
-    let lang = "ar";
-    let state = { ...DEFAULTS.ar };
+    let lang = "en";
+    let state = { ...DEFAULTS.en };
     let soundOn = true;
     let currentStage = "envelope";
     let envelopeOpened = false;
     let revealTimers = [];
-    let portraitPoints = null; // Array of {x: -1..1, y: -1..1, b: 0..1}
+    let portraitPoints = null; // Legacy/fallback sparse points
+    let portraitDataUrlFull = null;   // Crisp grayscale vignette data URL for standalone HTML export (240px)
+    let portraitDataUrlUrl = null;    // Compact grayscale vignette data URL for shareable #letter= link (110px)
+    let portraitMosaicCanvas = null;  // Cached offscreen glowing word-mosaic portrait canvas
+    let portraitImgObj = null;        // Cached Image object for soft glowing veil
+    let isProcessingPhoto = false;
+    let isRecipientOnly = false;
+    let previewingAsRecipient = false;
 
     // Read URL hash or embedded letter
+    function setRecipientOnlyMode(active) {
+      isRecipientOnly = active;
+      document.body.classList.toggle("recipient-only", active);
+      const createStage = document.getElementById("stage-create");
+      if (active && createStage && createStage.classList.contains("visible")) {
+        resetAndOpenEnvelopeView();
+      }
+    }
+
+    function loadPortraitFromDataUrl(dataUrl) {
+      if (!dataUrl) {
+        portraitImgObj = null;
+        portraitMosaicCanvas = null;
+        return;
+      }
+      const img = new Image();
+      img.onload = () => {
+        portraitImgObj = img;
+        buildPortraitMosaic(img);
+        // Update creator thumbnail if visible
+        const pc = document.getElementById("photoStatusCanvas");
+        if (pc) {
+          const pctx = pc.getContext("2d");
+          pc.style.display = "block";
+          pctx.clearRect(0, 0, 48, 48);
+          pctx.drawImage(img, 0, 0, 48, 48);
+        }
+        const clearBtn = document.getElementById("clearPhotoBtn");
+        if (clearBtn) clearBtn.style.display = "inline-flex";
+      };
+      img.src = dataUrl;
+    }
+
     function loadInitialData() {
       let loaded = null;
+      const forceStudio = /[?&]studio=1\b/.test(location.search);
       if (EMBEDDED_LETTER) {
         loaded = EMBEDDED_LETTER;
+        setRecipientOnlyMode(true);
       } else if (location.hash && location.hash.startsWith("#letter=")) {
         try {
           const b64 = location.hash.slice(8).replace(/-/g, "+").replace(/_/g, "/");
           const bin = atob(b64);
           const bytes = Uint8Array.from(bin, (c) => c.charCodeAt(0));
           loaded = JSON.parse(new TextDecoder().decode(bytes));
+          if (!forceStudio) setRecipientOnlyMode(true);
         } catch (e) { console.warn("Invalid hash payload", e); }
       }
       if (loaded && loaded.recipient) {
-        lang = loaded.lang === "en" ? "en" : "ar";
+        lang = "en";
         state = { ...DEFAULTS[lang], ...loaded };
+        document.title = (lang === "ar" ? `رسالة خاصة إلى ${state.recipient}` : `A private letter for ${state.recipient}`);
+        if (loaded.photoData && typeof loaded.photoData === "string") {
+          portraitDataUrlFull = loaded.photoData;
+          portraitDataUrlUrl = loaded.photoData;
+          loadPortraitFromDataUrl(loaded.photoData);
+        }
         if (loaded.portrait && Array.isArray(loaded.portrait)) {
           portraitPoints = loaded.portrait.map(([x, y, b]) => ({ x: x / 100, y: y / 100, b: b / 10 }));
         }
@@ -1275,8 +1337,10 @@
         finaleCaption: state.finaleCaption,
         whatsapp: state.whatsapp || ""
       };
-      if (portraitPoints && portraitPoints.length) {
-        payload.portrait = portraitPoints.slice(0, 260).map(p => [
+      if (portraitDataUrlUrl) {
+        payload.photoData = portraitDataUrlUrl;
+      } else if (portraitPoints && portraitPoints.length) {
+        payload.portrait = portraitPoints.slice(0, 220).map(p => [
           Math.round(p.x * 100), Math.round(p.y * 100), Math.round(p.b * 10)
         ]);
       }
@@ -1424,6 +1488,7 @@
     }
 
     function setStage(name) {
+      if (isRecipientOnly && name === "create") name = "envelope";
       currentStage = name;
       document.querySelectorAll(".stage").forEach(el => el.classList.remove("visible"));
       document.getElementById("stage-" + name).classList.add("visible");
@@ -1462,7 +1527,7 @@
       document.getElementById("tPhotoDesc").textContent = t.photoDesc;
       document.getElementById("pickPhotoBtn").textContent = t.pickPhoto;
       document.getElementById("clearPhotoBtn").textContent = t.clearPhoto;
-      document.getElementById("tPreviewBtn").textContent = t.previewBtn;
+      document.getElementById("tPreviewBtn").textContent = lang === "ar" ? "معاينة كالمستلم فقط" : "Preview as Recipient";
       document.getElementById("tCopyLink").textContent = t.copyLink;
       document.getElementById("tDownloadBtn").textContent = t.downloadBtn;
       document.getElementById("tReplyModalTitle").textContent = t.replyModalTitle;
@@ -1484,7 +1549,7 @@
 
       document.getElementById("letterOccasionTag").textContent = t.occTags[state.occasion] || t.occTags.love;
       document.getElementById("letterDateTag").textContent = new Date().toLocaleDateString(
-        lang === "ar" ? "ar-EG" : "en-US", { year: "numeric", month: "long", day: "numeric" }
+        "en-US", { year: "numeric", month: "long", day: "numeric" }
       );
       document.getElementById("letterSalutation").textContent = t.salutation(rec);
       document.getElementById("sigLabel").textContent = t.sigLabel[state.occasion] || t.sigLabel.love;
@@ -1589,13 +1654,27 @@
 
     function buildShapeTargets(count) {
       const pts = [];
+      // When a crisp portrait photo exists, form an orbiting luminous halo of words framing the portrait!
+      if (portraitImgObj || portraitMosaicCanvas) {
+        for (let i = 0; i < count; i++) {
+          const a = (i / count) * Math.PI * 2 + (Math.random() - 0.5) * 0.25;
+          const ring = i % 3 === 0 ? 185 : i % 3 === 1 ? 215 : 242;
+          const r = ring + (Math.random() - 0.5) * 18;
+          pts.push({
+            x: Math.cos(a) * r,
+            y: Math.sin(a) * r * 0.96 - 24,
+            z: (Math.random() - 0.5) * 60
+          });
+        }
+        return pts;
+      }
       if (portraitPoints && portraitPoints.length >= 40) {
         for (let i = 0; i < count; i++) {
           const p = portraitPoints[i % portraitPoints.length];
           pts.push({
-            x: p.x * 230 + (Math.random() - 0.5) * 4,
-            y: p.y * 230 - 18 + (Math.random() - 0.5) * 4,
-            z: (1 - p.b) * 38 + (Math.random() - 0.5) * 10
+            x: p.x * 200 + (Math.random() - 0.5) * 4,
+            y: p.y * 200 - 24 + (Math.random() - 0.5) * 4,
+            z: (1 - p.b) * 34 + (Math.random() - 0.5) * 10
           });
         }
         return pts;
@@ -1784,6 +1863,51 @@
       const fov = 560;
       const nowT = performance.now() * 0.0014;
 
+      // If a portrait exists, fade in the crisp luminous word-mosaic portrait & soft glow veil
+      if ((portraitMosaicCanvas || portraitImgObj) && ease > 0.04) {
+        const pSize = Math.min(gw * 0.72, gh * 0.54, 340);
+        const pxCenter = gw / 2 + Math.sin(rotY) * 18;
+        const pyCenter = gh / 2 - 26 * scale + Math.sin(rotX) * 12;
+
+        gCtx.save();
+        // Soft circular nebula halo behind portrait
+        const halo = gCtx.createRadialGradient(pxCenter, pyCenter, pSize * 0.1, pxCenter, pyCenter, pSize * 0.66);
+        halo.addColorStop(0, "rgba(255, 175, 200, " + (0.28 * ease).toFixed(3) + ")");
+        halo.addColorStop(0.62, "rgba(180, 92, 136, " + (0.12 * ease).toFixed(3) + ")");
+        halo.addColorStop(1, "rgba(0, 0, 0, 0)");
+        gCtx.fillStyle = halo;
+        gCtx.beginPath();
+        gCtx.arc(pxCenter, pyCenter, pSize * 0.66, 0, Math.PI * 2);
+        gCtx.fill();
+
+        // Circular feathered clip so portrait floats organically in space
+        gCtx.beginPath();
+        gCtx.arc(pxCenter, pyCenter, pSize * 0.5, 0, Math.PI * 2);
+        gCtx.clip();
+
+        // Layer 1: Subtle luminous portrait base so facial features are unmistakable
+        if (portraitImgObj) {
+          gCtx.globalAlpha = ease * 0.68;
+          gCtx.drawImage(portraitImgObj, pxCenter - pSize / 2, pyCenter - pSize / 2, pSize, pSize);
+        }
+        // Layer 2: Crisp word-mosaic overlay (the face painted out of glowing love words!)
+        if (portraitMosaicCanvas) {
+          gCtx.globalCompositeOperation = "screen";
+          gCtx.globalAlpha = ease * 0.92;
+          gCtx.drawImage(portraitMosaicCanvas, pxCenter - pSize / 2, pyCenter - pSize / 2, pSize, pSize);
+          gCtx.globalCompositeOperation = "source-over";
+        }
+        // Soft dark vignette ring to blend edges seamlessly into night sky
+        const edge = gCtx.createRadialGradient(pxCenter, pyCenter, pSize * 0.34, pxCenter, pyCenter, pSize * 0.51);
+        edge.addColorStop(0, "rgba(0,0,0,0)");
+        edge.addColorStop(1, "rgba(6,7,20,0.92)");
+        gCtx.globalAlpha = ease;
+        gCtx.fillStyle = edge;
+        gCtx.fillRect(pxCenter - pSize / 2, pyCenter - pSize / 2, pSize, pSize);
+
+        gCtx.restore();
+      }
+
       // Project particles
       const projected = gWords.map(w => {
         const float = Math.sin(nowT + w.phase) * (morphTarget ? 2.5 : 5.5);
@@ -1812,9 +1936,11 @@
       gCtx.textBaseline = "middle";
       for (const item of projected) {
         const { px, py, scale: ps, z, w } = item;
-        const alpha = Math.max(0.18, Math.min(0.98, 0.78 - z / 420));
+        const hasPortrait = Boolean(portraitMosaicCanvas || portraitImgObj);
+        const baseAlpha = hasPortrait && morphTarget ? 0.58 : 0.78;
+        const alpha = Math.max(0.16, Math.min(0.98, baseAlpha - z / 420));
         const fs = Math.max(9.5, Math.min(20, w.size * ps * (morphTarget ? 0.78 : 0.92)));
-        gCtx.font = `600 ${fs.toFixed(1)}px "Segoe UI", "Tahoma", sans-serif`;
+        gCtx.font = `600 ${fs.toFixed(1)}px "Plus Jakarta Sans", "Segoe UI", sans-serif`;
         gCtx.globalAlpha = alpha;
         gCtx.fillStyle = w.color;
         if (ps > 0.95) {
@@ -1856,53 +1982,91 @@
       if (dragDist < 8) toggleMorph();
     });
 
-    // ======= PORTRAIT PHOTO -> LIGHT/SHADOW POINT MAP =======
+    // ======= PORTRAIT PHOTO -> CRISP STARLIGHT WORD-MOSAIC =======
+    function buildPortraitMosaic(img) {
+      const mSize = 360;
+      const mc = document.createElement("canvas");
+      mc.width = mSize; mc.height = mSize;
+      const mctx = mc.getContext("2d");
+
+      // Sample luminance grid
+      const gW = 36, gH = 36;
+      const sCanvas = document.createElement("canvas");
+      sCanvas.width = gW; sCanvas.height = gH;
+      const sctx = sCanvas.getContext("2d");
+      sctx.drawImage(img, 0, 0, gW, gH);
+      const px = sctx.getImageData(0, 0, gW, gH).data;
+
+      mctx.clearRect(0, 0, mSize, mSize);
+      mctx.textAlign = "center";
+      mctx.textBaseline = "middle";
+      const tokens = state.occasion === "birthday"
+        ? ["Happy Birthday", "★", "Wish", "Shine", "Joy", "Celebrate"]
+        : state.occasion === "custom"
+          ? ["Always", "✦", "Special", "For you", "Forever", "Thank you"]
+          : ["I love you", "Love", "Forever", "Always", "Yours", "My heart"];
+
+      const cell = mSize / gW;
+      for (let y = 0; y < gH; y++) {
+        for (let x = 0; x < gW; x++) {
+          const i = (y * gW + x) * 4;
+          const lum = (0.299 * px[i] + 0.587 * px[i + 1] + 0.114 * px[i + 2]) / 255;
+          if (lum < 0.12) continue;
+          const boosted = Math.pow(lum, 0.85);
+          const alpha = Math.min(1, boosted * 1.15);
+          const token = tokens[(y * 7 + x * 3) % tokens.length];
+          const fs = 5.5 + boosted * 5.2;
+          mctx.font = `700 ${fs.toFixed(1)}px "Plus Jakarta Sans", "Segoe UI", sans-serif`;
+          mctx.fillStyle = boosted > 0.72
+            ? `rgba(255, 244, 247, ${alpha.toFixed(2)})`
+            : `rgba(255, 192, 214, ${(alpha * 0.92).toFixed(2)})`;
+          mctx.fillText(token, x * cell + cell / 2, y * cell + cell / 2);
+        }
+      }
+      portraitMosaicCanvas = mc;
+    }
+
+    function createStylizedPortraitDataUrl(img, targetSize, quality) {
+      const c = document.createElement("canvas");
+      c.width = targetSize; c.height = targetSize;
+      const ctx = c.getContext("2d");
+      const m = Math.min(img.width, img.height);
+      const sx = (img.width - m) / 2;
+      const sy = Math.max(0, (img.height - m) * 0.35); // bias slightly upward for faces
+      ctx.fillStyle = "#080614";
+      ctx.fillRect(0, 0, targetSize, targetSize);
+      ctx.drawImage(img, sx, sy, m, m, 0, 0, targetSize, targetSize);
+
+      // Soft warm starlight monochrome grading with subtle contrast boost
+      const imgData = ctx.getImageData(0, 0, targetSize, targetSize);
+      const d = imgData.data;
+      for (let i = 0; i < d.length; i += 4) {
+        let l = (0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2]) / 255;
+        l = Math.max(0, Math.min(1, (l - 0.08) * 1.18));
+        d[i] = Math.round(Math.min(255, l * 255 * 1.04));
+        d[i + 1] = Math.round(l * 230);
+        d[i + 2] = Math.round(l * 238);
+      }
+      ctx.putImageData(imgData, 0, 0);
+      return c.toDataURL("image/jpeg", quality);
+    }
+
     function samplePortraitFromFile(file) {
+      isProcessingPhoto = true;
+      showToast(lang === "ar" ? "جاري تجهيز الصورة..." : "Preparing portrait...");
       const reader = new FileReader();
       reader.onload = ev => {
         const img = new Image();
         img.onload = () => {
-          const size = 48;
-          const off = document.createElement("canvas");
-          off.width = size; off.height = size;
-          const octx = off.getContext("2d");
-          // Crop center square
-          const m = Math.min(img.width, img.height);
-          const sx = (img.width - m) / 2, sy = (img.height - m) / 2;
-          octx.drawImage(img, sx, sy, m, m, 0, 0, size, size);
-          const data = octx.getImageData(0, 0, size, size).data;
-
-          // Collect bright/mid-tone points weighted toward contrast
-          const candidates = [];
-          for (let y = 0; y < size; y += 2) {
-            for (let x = 0; x < size; x += 2) {
-              const idx = (y * size + x) * 4;
-              const lum = (0.299 * data[idx] + 0.587 * data[idx + 1] + 0.114 * data[idx + 2]) / 255;
-              if (lum > 0.28) {
-                candidates.push({
-                  x: (x / size) * 2 - 1,
-                  y: (y / size) * 2 - 1,
-                  b: lum
-                });
-              }
-            }
-          }
-          // Sort highest luminance & thin down evenly
-          candidates.sort((a, b) => b.b - a.b);
-          portraitPoints = candidates.slice(0, 220);
-
-          // Draw tiny grayscale preview
-          const pc = document.getElementById("photoStatusCanvas");
-          const pctx = pc.getContext("2d");
-          pc.style.display = "block";
-          pctx.fillStyle = "#0b0816";
-          pctx.fillRect(0, 0, 48, 48);
-          portraitPoints.forEach(p => {
-            pctx.fillStyle = `rgba(255, 200, 220, ${Math.min(1, p.b + 0.2)})`;
-            pctx.fillRect((p.x + 1) * 24, (p.y + 1) * 24, 2, 2);
-          });
-          document.getElementById("clearPhotoBtn").style.display = "inline-flex";
-          showToast(lang === "ar" ? "تم تحويل الصورة لخريطة نجوم بنجاح ✨" : "Portrait mapped to galaxy stars ✨");
+          portraitDataUrlFull = createStylizedPortraitDataUrl(img, 240, 0.72);
+          portraitDataUrlUrl = createStylizedPortraitDataUrl(img, 108, 0.42);
+          loadPortraitFromDataUrl(portraitDataUrlFull);
+          isProcessingPhoto = false;
+          showToast(lang === "ar" ? "✅ الصورة جاهزة وهتظهر جوه المجرة والملف المحمّل!" : "✅ Portrait ready for the galaxy & download!");
+        };
+        img.onerror = () => {
+          isProcessingPhoto = false;
+          showToast(lang === "ar" ? "تعذر قراءة الصورة، جرّب صورة تانية (JPG/PNG)" : "Could not read image, try JPG/PNG");
         };
         img.src = ev.target.result;
       };
@@ -1920,6 +2084,10 @@
     }
 
     function exportStandaloneHtml() {
+      if (isProcessingPhoto) {
+        showToast(lang === "ar" ? "انتظر لحظة حتى يكتمل تجهيز الصورة..." : "Please wait while the portrait finishes loading...");
+        return;
+      }
       syncStateFromInputs();
       const payload = {
         lang,
@@ -1930,11 +2098,11 @@
         message: state.message,
         finaleCaption: state.finaleCaption,
         whatsapp: state.whatsapp || "",
-        portrait: portraitPoints
-          ? portraitPoints.slice(0, 240).map(p => [Math.round(p.x * 100), Math.round(p.y * 100), Math.round(p.b * 10)])
-          : null
+        photoData: portraitDataUrlFull || null
       };
-      const rawHtml = CLEAN_BOOT_HTML || ("<!DOCTYPE html>\n" + document.documentElement.outerHTML);
+      let rawHtml = CLEAN_BOOT_HTML || ("<!DOCTYPE html>\n" + document.documentElement.outerHTML);
+      const customTitle = lang === "ar" ? `رسالة خاصة إلى ${state.recipient}` : `A private letter for ${state.recipient}`;
+      rawHtml = rawHtml.replace(/<title>[\s\S]*?<\/title>/, () => `<title>${customTitle.replace(/</g, "&lt;")}</title>`);
       const safeJson = JSON.stringify(payload).replace(/</g, "\\u003c");
       const injected = rawHtml.replace(
         /const EMBEDDED_LETTER = [^;]*;/,
@@ -1987,6 +2155,7 @@
         state.occasion = btn.dataset.occ;
         document.querySelectorAll("#occasionGroup .seg-opt").forEach(b => b.classList.remove("selected"));
         btn.classList.add("selected");
+        if (portraitImgObj) buildPortraitMosaic(portraitImgObj);
       });
     });
     document.querySelectorAll("#themeGroup .seg-opt").forEach(btn => {
@@ -2004,17 +2173,39 @@
     });
     document.getElementById("clearPhotoBtn").addEventListener("click", () => {
       portraitPoints = null;
+      portraitDataUrlFull = null;
+      portraitDataUrlUrl = null;
+      portraitImgObj = null;
+      portraitMosaicCanvas = null;
       document.getElementById("photoStatusCanvas").style.display = "none";
       document.getElementById("clearPhotoBtn").style.display = "none";
       document.getElementById("photoInput").value = "";
     });
 
     document.getElementById("previewCustomBtn").addEventListener("click", () => {
+      if (isProcessingPhoto) {
+        showToast(lang === "ar" ? "انتظر لحظة حتى يكتمل تجهيز الصورة..." : "Wait a second for the portrait...");
+        return;
+      }
       syncStateFromInputs();
+      previewingAsRecipient = true;
+      document.body.classList.add("recipient-only", "preview-as-recipient");
+      isRecipientOnly = true;
       resetAndOpenEnvelopeView();
     });
 
+    document.getElementById("exitPreviewRecipientBtn").addEventListener("click", () => {
+      previewingAsRecipient = false;
+      isRecipientOnly = false;
+      document.body.classList.remove("recipient-only", "preview-as-recipient");
+      setStage("create");
+    });
+
     document.getElementById("copyLinkBtn").addEventListener("click", async () => {
+      if (isProcessingPhoto) {
+        showToast(lang === "ar" ? "انتظر لحظة حتى يكتمل تجهيز الصورة..." : "Wait a second for the portrait...");
+        return;
+      }
       syncStateFromInputs();
       const isLiveWeb = /^https?:$/i.test(location.protocol) && !/^(localhost|127\.0\.0\.1)$/i.test(location.hostname);
       const base = location.href.split("#")[0];
@@ -2056,7 +2247,7 @@
       replyModal.classList.remove("open");
     });
     document.getElementById("sendWaReplyBtn").addEventListener("click", () => {
-      const txt = encodeURIComponent(document.getElementById("replyText").value.trim() || "شكراً على الرسالة الجميلة 🤍");
+      const txt = encodeURIComponent(document.getElementById("replyText").value.trim() || "Thank you for this beautiful letter 🤍");
       const num = (state.whatsapp || "").replace(/\D+/g, "");
       const url = num ? `https://wa.me/${num}?text=${txt}` : `https://wa.me/?text=${txt}`;
       window.open(url, "_blank", "noopener");
