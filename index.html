@@ -1658,12 +1658,12 @@
       if (portraitImgObj || portraitMosaicCanvas) {
         for (let i = 0; i < count; i++) {
           const a = (i / count) * Math.PI * 2 + (Math.random() - 0.5) * 0.25;
-          const ring = i % 3 === 0 ? 185 : i % 3 === 1 ? 215 : 242;
-          const r = ring + (Math.random() - 0.5) * 18;
+          const ring = i % 3 === 0 ? 158 : i % 3 === 1 ? 182 : 204;
+          const r = ring + (Math.random() - 0.5) * 14;
           pts.push({
-            x: Math.cos(a) * r,
-            y: Math.sin(a) * r * 0.96 - 24,
-            z: (Math.random() - 0.5) * 60
+            x: Math.cos(a) * r * 1.12,
+            y: Math.sin(a) * r * 0.88 - 28,
+            z: (Math.random() - 0.5) * 55
           });
         }
         return pts;
@@ -1818,7 +1818,7 @@
 
     function tickGalaxy() {
       gCtx.clearRect(0, 0, gw, gh);
-      const scale = Math.min(1.05, Math.min(gw, gh) / 480);
+      const scale = Math.min(0.96, Math.min(gw, gh) / 520);
 
       // Background twinkling stars
       for (const s of gStars) {
@@ -1866,8 +1866,8 @@
       // If a portrait exists, fade in the crisp luminous word-mosaic portrait & soft glow veil
       if ((portraitMosaicCanvas || portraitImgObj) && ease > 0.04) {
         const pSize = Math.min(gw * 0.72, gh * 0.54, 340);
-        const pxCenter = gw / 2 + Math.sin(rotY) * 18;
-        const pyCenter = gh / 2 - 26 * scale + Math.sin(rotX) * 12;
+        const pxCenter = gw / 2 + Math.sin(rotY) * 16;
+        const pyCenter = gh / 2 - 36 * scale + Math.sin(rotX) * 10;
 
         gCtx.save();
         // Soft circular nebula halo behind portrait
@@ -1880,30 +1880,39 @@
         gCtx.arc(pxCenter, pyCenter, pSize * 0.66, 0, Math.PI * 2);
         gCtx.fill();
 
-        // Circular feathered clip so portrait floats organically in space
-        gCtx.beginPath();
-        gCtx.arc(pxCenter, pyCenter, pSize * 0.5, 0, Math.PI * 2);
-        gCtx.clip();
-
-        // Layer 1: Subtle luminous portrait base so facial features are unmistakable
+        // Compose portrait onto a small offscreen canvas with true radial alpha feather (zero black circle seam!)
+        const pBuf = Math.max(120, Math.round(pSize));
+        if (!window._pCompCanvas || window._pCompCanvas.width !== pBuf) {
+          window._pCompCanvas = document.createElement("canvas");
+          window._pCompCanvas.width = pBuf;
+          window._pCompCanvas.height = pBuf;
+        }
+        const pc = window._pCompCanvas;
+        const pctx = pc.getContext("2d");
+        pctx.clearRect(0, 0, pBuf, pBuf);
         if (portraitImgObj) {
-          gCtx.globalAlpha = ease * 0.68;
-          gCtx.drawImage(portraitImgObj, pxCenter - pSize / 2, pyCenter - pSize / 2, pSize, pSize);
+          pctx.globalAlpha = 0.65;
+          pctx.drawImage(portraitImgObj, 0, 0, pBuf, pBuf);
         }
-        // Layer 2: Crisp word-mosaic overlay (the face painted out of glowing love words!)
         if (portraitMosaicCanvas) {
-          gCtx.globalCompositeOperation = "screen";
-          gCtx.globalAlpha = ease * 0.92;
-          gCtx.drawImage(portraitMosaicCanvas, pxCenter - pSize / 2, pyCenter - pSize / 2, pSize, pSize);
-          gCtx.globalCompositeOperation = "source-over";
+          pctx.globalCompositeOperation = "screen";
+          pctx.globalAlpha = 0.95;
+          pctx.drawImage(portraitMosaicCanvas, 0, 0, pBuf, pBuf);
+          pctx.globalCompositeOperation = "source-over";
         }
-        // Soft dark vignette ring to blend edges seamlessly into night sky
-        const edge = gCtx.createRadialGradient(pxCenter, pyCenter, pSize * 0.34, pxCenter, pyCenter, pSize * 0.51);
-        edge.addColorStop(0, "rgba(0,0,0,0)");
-        edge.addColorStop(1, "rgba(6,7,20,0.92)");
+        // Feathered alpha mask so the portrait dissolves organically into stars
+        pctx.globalCompositeOperation = "destination-in";
+        pctx.globalAlpha = 1;
+        const mask = pctx.createRadialGradient(pBuf / 2, pBuf / 2, pBuf * 0.24, pBuf / 2, pBuf / 2, pBuf * 0.49);
+        mask.addColorStop(0, "rgba(255,255,255,1)");
+        mask.addColorStop(0.68, "rgba(255,255,255,0.88)");
+        mask.addColorStop(1, "rgba(255,255,255,0)");
+        pctx.fillStyle = mask;
+        pctx.fillRect(0, 0, pBuf, pBuf);
+        pctx.globalCompositeOperation = "source-over";
+
         gCtx.globalAlpha = ease;
-        gCtx.fillStyle = edge;
-        gCtx.fillRect(pxCenter - pSize / 2, pyCenter - pSize / 2, pSize, pSize);
+        gCtx.drawImage(pc, pxCenter - pSize / 2, pyCenter - pSize / 2, pSize, pSize);
 
         gCtx.restore();
       }
